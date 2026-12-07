@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatFight Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="frames.js"></script>
+<script defer src="sprites.js"></script>
+<script defer src="personagens.js"></script>
+<script defer src="arenas.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="combate.js"></script>
+<script defer src="interface.js"></script>
+</head>
+<body>
+<header><button id="brand" aria-label="Menu principal">BEAT<span>FIGHT</span></button><span>ARCADE / 1×1</span></header>
+<main>
+<section id="home" class="screen">
+  <div class="hero"><canvas id="heroArt" width="960" height="480" aria-hidden="true"></canvas>
+    <div class="hero-copy"><p>JOGADOR VS. CPU</p><h1>BEAT<span>FIGHT</span><small>ARCADE</small></h1>
+    <button class="primary" id="play">Iniciar duelo <span aria-hidden="true">→</span></button></div>
+  </div>
+  <details><summary>Controles</summary><p>A/D ou ←/→ movem, Shift corre, Espaço pula, S abaixa, I defende, J ataca, K dá golpe forte, L e O soltam especiais. Esc pausa.</p></details>
+</section>
+<section id="select" class="screen" hidden>
+  <div class="section-heading"><div><p>JOGADOR VS. CPU</p><h2>Escolha seu lutador</h2></div><button id="backHome">Voltar</button></div>
+  <div id="roster" class="roster"></div>
+  <div class="footer-row">
+    <label>Adversário <select id="opponent"></select></label>
+    <label>Dificuldade <select id="difficulty"><option value="easy">Fácil</option><option value="normal" selected>Médio</option><option value="hard">Difícil</option></select></label>
+    <button id="next" class="primary">Escolher arena →</button>
+  </div>
+</section>
+<section id="setup" class="screen" hidden>
+  <div class="section-heading"><div><p id="matchup"></p><h2>Escolha a arena</h2></div><button id="backSelect">Voltar</button></div>
+  <div class="setup-grid">
+    <figure><canvas id="preview" width="960" height="480" aria-label="Prévia da arena"></canvas><figcaption id="arenaName"></figcaption></figure>
+    <div><div id="arenaList"></div>
+      <label>Trilha de fundo <select id="track"><option value="0">Ferro e Faísca</option><option value="1">Pulso Violeta</option><option value="silent">Sem música</option><option value="custom" disabled>Faixa importada</option></select></label>
+      <label class="import">Importar áudio <input id="file" type="file" accept="audio/*"></label><small id="audioStatus" role="status"></small>
+    </div>
+  </div>
+  <div class="footer-row"><button id="start" class="primary">Lutar →</button></div>
+</section>
+<section id="stage" class="screen" hidden>
+  <div class="hud">
+    <div><b id="pName"></b><progress id="pLife" aria-label="Vida do jogador"></progress><small id="pSpecial"></small></div>
+    <div class="clock"><strong id="timer">75</strong><small>SEGUNDOS</small></div>
+    <div class="right"><b id="cName"></b><progress id="cLife" aria-label="Vida da CPU"></progress><small id="cSpecial"></small></div>
+  </div>
+  <div class="game">
+    <canvas id="canvas" width="960" height="480" aria-label="Duelo de luta entre jogador e CPU"></canvas>
+    <div id="overlay" hidden><h2 id="result" role="status"></h2><p id="resultDetail"></p><button id="again" class="primary">Revanche</button><button id="resume">Continuar</button><button id="change">Trocar lutadores</button></div>
+  </div>
+  <div class="actions" aria-label="Controles do duelo">
+    <button data-key="KeyA">← <kbd>A</kbd></button><button data-key="KeyD">→ <kbd>D</kbd></button><button data-key="ShiftLeft">Correr <kbd>Shift</kbd></button><button data-key="Space">Pular <kbd>Espaço</kbd></button><button data-key="KeyS">Abaixar <kbd>S</kbd></button><button data-key="KeyI">Defender <kbd>I</kbd></button><button data-key="KeyJ">Leve <kbd>J</kbd></button><button data-key="KeyK">Forte <kbd>K</kbd></button><button data-key="KeyL">Especial <kbd>L</kbd></button><button data-key="KeyO">Rajada <kbd>O</kbd></button>
+  </div>
+  <div class="footer-row"><button id="pause">Pausar <kbd>Esc</kbd></button><button id="exit">Sair do duelo</button></div>
+</section>
+</main>
+</body>
+</html>
